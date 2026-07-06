@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks</title>
+  <!-- System font and Material Icon stylesheet imports -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Search and Quick-Add Row Container -->
+    <section class="filter-section">
+      <div class="top-row-container">
+        <!-- Settings Profile Button -->
+        <button id="settingsBtn" class="chrome-icon-button profile-btn" title="Open Settings" aria-label="Settings">
+          <span class="material-symbols-outlined" style="font-size: 22px;">account_circle</span>
+        </button>
+
+        <!-- Compact Search Box -->
+        <div class="search-box">
+          <span class="material-symbols-outlined search-icon">search</span>
+          <input type="text" id="searchInput" placeholder="Search tasks..." aria-label="Search tasks">
+          <button id="clearSearchBtn" class="chrome-icon-button hidden" aria-label="Clear search">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        
+        <!-- Compact Primary Add Button -->
+        <button id="addPrimaryBtn" class="chrome-button-primary-compact" aria-label="Add new task">
+          <span class="material-symbols-outlined">add</span>
+          Add
+        </button>
+      </div>
+
+      <!-- Categories scroll -->
+      <div class="category-scroll-container">
+        <div class="category-chips" id="categoryChips">
+          <!-- Chips dynamically generated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Scrollable Tasks Section -->
+    <main class="todo-main">
+      <!-- Sync Prompt Banner -->
+      <div id="syncPromptBanner" class="sync-prompt-banner hidden">
+        <span class="material-symbols-outlined">cloud_sync</span>
+        <div class="sync-prompt-text-group">
+          <h4 class="sync-prompt-title">Cloud Tasks Found</h4>
+          <p class="sync-prompt-desc">Restore saved cloud tasks or overwrite with local tasks?</p>
+          <div class="sync-prompt-actions">
+            <button type="button" id="syncRestoreBtn" class="chrome-button-primary btn-xs">Restore</button>
+            <button type="button" id="syncKeepLocalBtn" class="chrome-button-secondary btn-xs">Overwrite</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Tasks -->
+      <div class="task-group">
+        <ul class="task-list" id="activeTaskList">
+          <!-- Tasks dynamically generated -->
+        </ul>
+      </div>
+
+      <!-- Completed tasks collapsible header -->
+      <div class="completed-header-row hidden" id="completedHeaderRow">
+        <button class="completed-collapse-btn" id="completedCollapseBtn">
+          <span class="material-symbols-outlined collapse-icon">expand_more</span>
+          <span class="completed-title">Completed (<span id="completedCount">0</span>)</span>
+        </button>
+      </div>
+      <div class="task-group collapsible-content" id="completedTasksContainer">
+        <ul class="task-list" id="completedTaskList">
+          <!-- Completed tasks dynamically generated -->
+        </ul>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState">
+        <span class="material-symbols-outlined empty-icon">assignment_turned_in</span>
+        <h2 class="empty-title">All caught up!</h2>
+        <p class="empty-desc">Click "Add" at the top to start.</p>
+      </div>
+    </main>
+
+    <!-- Fullscreen Creator Overlay Panel -->
+    <section class="creator-section" id="creatorSection">
+      <!-- Sticky Header Topbar with Cancel, Title, and Save Actions -->
+      <div class="fullscreen-creator-header">
+        <button type="button" id="cancelFormBtn" class="chrome-button-secondary header-btn" aria-label="Cancel">Cancel</button>
+        <h2 class="fullscreen-title" id="creatorTitle">New Task</h2>
+        <button type="submit" form="taskForm" id="submitFormBtn" class="chrome-button-primary header-btn" aria-label="Save">Save</button>
+      </div>
+
+      <form id="taskForm" class="creator-expanded" autocomplete="off">
+        <input type="hidden" id="taskIdInput">
+        
+        <!-- Basic Title and Description fields -->
+        <div class="form-field-text title-input-row">
+          <input type="text" id="taskTitleInput" placeholder="Task name" required aria-label="Task name">
+          <button type="button" id="voiceInputBtn" class="voice-input-btn" title="Voice input" aria-label="Voice input">
+            <span class="material-symbols-outlined" style="font-size: 20px;">mic</span>
+          </button>
+        </div>
+        
+        <div class="form-field-text">
+          <textarea id="taskDescInput" placeholder="Description (optional)" rows="3" aria-label="Description"></textarea>
+        </div>
+
+        <!-- Basic settings (Always visible: Category, Priority side-by-side) -->
+        <div class="form-row-settings">
+          <!-- Category select -->
+          <div class="form-group-dropdown">
+            <label for="formCategorySelect">Category</label>
+            <select id="formCategorySelect" aria-label="Select Category"></select>
+          </div>
+
+          <!-- Priority select -->
+          <div class="form-group-dropdown">
+            <label for="formPrioritySelect">Priority</label>
+            <select id="formPrioritySelect" aria-label="Select Priority">
+              <!-- Options populated dynamically -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Date/time reminder selection -->
+        <div class="form-group-datetime">
+          <label>Due Date & Reminder Notification</label>
+          <div class="datetime-fields-row">
+            <input type="date" id="taskDateInput" aria-label="Due date">
+            <input type="time" id="taskTimeInput" aria-label="Due time">
+            <button type="button" id="clearDateBtn" class="chrome-icon-button" title="Clear due date" aria-label="Clear due date">
+              <span class="material-symbols-outlined">clear</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Advanced Options Section (More Options) -->
+        <div class="advanced-options-group">
+          <button type="button" id="advancedToggleBtn" class="advanced-toggle-btn">
+            <span class="material-symbols-outlined toggle-chevron">expand_more</span>
+            More Options
+          </button>
+          
+          <div class="advanced-fields-container hidden" id="advancedFieldsContainer">
+            
+            <div class="form-row-settings">
+              <!-- Repeat select -->
+              <div class="form-group-dropdown">
+                <label for="formRepeatSelect">Repeat</label>
+                <select id="formRepeatSelect" aria-label="Repeat Interval">
+                  <option value="none">None</option>
+                  <option value="daily">Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                  <option value="yearly">Yearly</option>
+                </select>
+              </div>
+
+              <!-- Reminder offset select -->
+              <div class="form-group-dropdown">
+                <label for="formOffsetSelect">Remind Me</label>
+                <select id="formOffsetSelect" aria-label="Reminder Offset Time">
+                  <option value="0">At due time</option>
+                  <option value="5">5 minutes before</option>
+                  <option value="15">15 minutes before</option>
+                  <option value="30">30 minutes before</option>
+                  <option value="60">1 hour before</option>
+                  <option value="1440">1 day before</option>
+                  <option value="10080">1 week before</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Link / URL Attachment -->
+            <div class="form-group-item">
+              <label for="taskLinkInput">Attachment Link</label>
+              <div class="form-field-text">
+                <input type="url" id="taskLinkInput" placeholder="https://example.com" aria-label="Link Attachment">
+              </div>
+            </div>
+
+            <!-- Location Attachment -->
+            <div class="form-group-item">
+              <label for="taskLocationInput">Location / Address</label>
+              <div class="form-field-text">
+                <input type="text" id="taskLocationInput" placeholder="Office meeting room, marriage hall, address..." aria-label="Location Attachment">
+              </div>
+            </div>
+
+            <!-- Image Upload & Preview -->
+            <div class="form-group-item">
+              <label>Attach Image</label>
+              <div class="image-attachment-row">
+                <input type="file" id="taskImageInput" accept="image/*" class="file-hidden-input" aria-label="Upload Image">
+                <button type="button" id="uploadTriggerBtn" class="chrome-button-secondary">
+                  <span class="material-symbols-outlined" style="font-size: 16px; margin-right: 4px;">photo_camera</span>
+                  Choose File
+                </button>
+                <button type="button" id="clearImageBtn" class="chrome-icon-button hidden" title="Remove image">
+                  <span class="material-symbols-outlined">delete</span>
+                </button>
+              </div>
+              <div class="image-preview-container hidden" id="imagePreviewContainer">
+                <img id="imagePreview" src="" alt="Selected attachment preview">
+              </div>
+            </div>
+
+            <!-- Checklist Subtasks Manager -->
+            <div class="form-group-item">
+              <label>Subtasks</label>
+              <div class="subtask-creation-row">
+                <input type="text" id="subtaskTitleInput" placeholder="Add a subtask..." aria-label="New subtask text">
+                <button type="button" id="addSubtaskBtn" class="chrome-button-primary-compact">Add</button>
+              </div>
+              <ul class="subtask-form-list" id="subtaskFormList">
+                <!-- Subtasks managed inside the form render here -->
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Form Submission Footer Actions (ICS Export only) -->
+        <div class="form-submit-row">
+          <button type="button" id="exportIcsFormBtn" class="chrome-button-secondary hidden" style="width: 100%;" title="Export calendar event (.ics)">
+            <span class="material-symbols-outlined" style="font-size: 16px; margin-right: 4px; vertical-align: middle;">calendar_add_on</span>
+            Export Calendar Invite (.ics)
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Fullscreen Detail View Overlay Panel -->
+    <section class="creator-section" id="detailSection">
+      <!-- Sticky Header Topbar with Back, Title, and Edit Actions -->
+      <div class="fullscreen-creator-header">
+        <button type="button" id="detailBackBtn" class="chrome-icon-button" aria-label="Back">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <h2 class="fullscreen-title">Task Details</h2>
+        <button type="button" id="detailEditBtn" class="chrome-button-primary header-btn" aria-label="Edit">Edit</button>
+      </div>
+
+      <div class="creator-expanded" style="padding-bottom: 80px; overflow-y: auto;">
+
+        
+        <h1 id="detailTitle" style="font-size: 18px; font-weight: 500; word-break: break-word; color: var(--text-primary);">Task Name</h1>
+        
+        <!-- Metadata Badges Row -->
+        <div id="detailBadges" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; margin-bottom: 12px;">
+          <!-- Populated dynamically (Category, Priority, Due Date) -->
+        </div>
+
+        <p id="detailDesc" style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; white-space: pre-wrap; word-break: break-word; margin-bottom: 16px;">Description goes here...</p>
+
+        <!-- Subtasks List — shown first as highest priority -->
+        <div id="detailSubtasksContainer" class="form-group-item hidden" style="margin-bottom: 16px;">
+          <label>Subtasks</label>
+          <ul id="detailSubtasksList" class="subtask-form-list" style="max-height: none; overflow-y: visible;">
+            <!-- Populated dynamically -->
+          </ul>
+        </div>
+
+        <!-- Link Attachment -->
+        <div id="detailLinkContainer" class="form-group-item hidden" style="margin-bottom: 16px;">
+          <label>Link</label>
+          <a id="detailLink" href="#" target="_blank" class="chrome-button-secondary" style="width: 100%; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; font-size: 13px;">
+            <span class="material-symbols-outlined" style="font-size: 18px;">open_in_new</span>
+            Open Link
+          </a>
+        </div>
+
+        <!-- Location — clickable Google Maps link -->
+        <div id="detailLocationContainer" class="form-group-item hidden" style="margin-bottom: 16px;">
+          <label>Location</label>
+          <a id="detailLocationLink" href="#" target="_blank" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; background-color: var(--chrome-gray); border: 1px solid var(--border-color); border-radius: var(--radius-s); font-size: 13px; text-decoration: none; color: inherit;">
+            <span class="material-symbols-outlined" style="color: var(--chrome-blue); font-size: 18px;">map</span>
+            <span id="detailLocation">Office meeting room</span>
+            <span class="material-symbols-outlined" style="margin-left: auto; font-size: 14px; color: var(--chrome-blue);">open_in_new</span>
+          </a>
+        </div>
+
+        <!-- Image Attachment -->
+        <div id="detailImageContainer" class="form-group-item hidden" style="margin-bottom: 16px;">
+          <label>Image Attachment</label>
+          <div class="image-preview-container" id="detailImagePreviewContainer" style="cursor: zoom-in; margin-top: 4px;">
+            <img id="detailImage" src="" alt="Attachment Image" style="max-height: 250px; width: 100%; object-fit: contain;">
+          </div>
+        </div>
+      </div>
+      
+      <!-- Sticky Footer Actions (Delete + Google Calendar) -->
+      <div class="detail-footer-row">
+        <button type="button" id="detailCalendarBtn" class="gcal-btn" title="Add to Google Calendar">
+          <span class="material-symbols-outlined">event</span>
+          Add to Calendar
+        </button>
+        <button type="button" id="detailDeleteBtn" class="chrome-button-secondary danger-action" style="flex: 1;">
+          <span class="material-symbols-outlined" style="font-size: 18px;">delete</span>
+          Delete
+        </button>
+      </div>
+    </section>
+
+    <!-- Fullscreen Settings Overlay Panel (Clean flat layout) -->
+    <section class="settings-section" id="settingsSection">
+      <!-- Sticky Settings Header -->
+      <div class="fullscreen-creator-header">
+        <button type="button" id="settingsBackBtn" class="chrome-icon-button" aria-label="Back">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <h2 class="fullscreen-title">Settings</h2>
+        <div style="width: 28px;"></div> <!-- Empty spacer for balance -->
+      </div>
+
+      <div class="settings-content">
+        <!-- Firebase Cloud Sync Group (Moved to the very top with premium design) -->
+        <div class="settings-group">
+          <!-- Sync Connection Status Card -->
+          <div id="syncStatusContainer" class="sync-card">
+            <div class="sync-card-info">
+              <div class="sync-card-icon-container">
+                <span class="material-symbols-outlined" id="syncStatusIcon">cloud_off</span>
+              </div>
+              <div class="sync-card-text">
+                <span id="syncStatusText" class="sync-status-text">Offline (Local-only)</span>
+                <span id="syncUserEmail" class="sync-user-email">Sign in to backup data</span>
+              </div>
+            </div>
+            <button type="button" id="syncAuthBtn" class="chrome-button-primary sync-btn-auth">Sign In</button>
+          </div>
+
+
+        </div>
+
+        <!-- Manage Categories Group -->
+        <div class="settings-group">
+          <h3 class="settings-group-title">Manage Categories</h3>
+          <div class="inline-custom-cat">
+            <input type="text" id="settingsCategoryInput" placeholder="New category name..." aria-label="Category name">
+            <button type="button" id="addSettingsCategoryBtn" class="chrome-button-secondary">Add</button>
+          </div>
+          <ul class="settings-category-list" id="settingsCategoryList">
+            <!-- Categories rendered dynamically -->
+          </ul>
+        </div>
+
+        <!-- Manage Priorities Group -->
+        <div class="settings-group">
+          <h3 class="settings-group-title">Manage Priorities</h3>
+          <div class="inline-custom-cat">
+            <input type="text" id="settingsPriorityInput" placeholder="New priority name..." aria-label="Priority name">
+            <button type="button" id="addSettingsPriorityBtn" class="chrome-button-secondary">Add</button>
+          </div>
+          <ul class="settings-category-list" id="settingsPriorityList">
+            <!-- Priorities rendered dynamically -->
+          </ul>
+        </div>
+
+        <!-- Default Preferences Group -->
+        <div class="settings-group">
+          <h3 class="settings-group-title">Task Preferences</h3>
+          <div class="form-group-dropdown">
+            <label for="settingsDefaultPrioritySelect">Default Task Priority</label>
+            <select id="settingsDefaultPrioritySelect" aria-label="Default task priority">
+              <!-- Populate dynamically -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Data management actions Group -->
+        <div class="settings-group">
+          <h3 class="settings-group-title">Data Management</h3>
+          <div class="settings-actions-group">
+            <button type="button" id="clearCompletedTasksBtn" class="chrome-button-secondary" style="justify-content: flex-start; width: 100%;">
+              <span class="material-symbols-outlined" style="margin-right: 8px; font-size: 18px;">delete_sweep</span>
+              Clear Completed Tasks
+            </button>
+            <button type="button" id="resetAppDataBtn" class="chrome-button-secondary danger-action" style="justify-content: flex-start; width: 100%;">
+              <span class="material-symbols-outlined" style="margin-right: 8px; font-size: 18px;">restart_alt</span>
+              Reset All App Data
+            </button>
+          </div>
+        </div>
+
+        <!-- Designer Attribution Footer -->
+        <div style="text-align: center; padding: 24px 0 12px 0; font-size: 11px; color: var(--text-secondary);">
+          Designed and built by <a href="https://nijin.site" target="_blank" style="color: var(--chrome-blue); text-decoration: none; font-weight: 500;">Nijin</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Fullscreen Welcome Splash Screen -->
+  <div id="welcomeOverlay" class="welcome-overlay hidden">
+    <div class="welcome-overlay-content">
+      <div class="welcome-icon-box">
+        <span class="material-symbols-outlined">waving_hand</span>
+      </div>
+      <h2 id="welcomeOverlayTitle" class="welcome-overlay-title">Welcome Back!</h2>
+      <p id="welcomeOverlaySub" class="welcome-overlay-sub">Synchronizing your dashboard...</p>
+    </div>
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

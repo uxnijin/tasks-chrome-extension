@@ -1,0 +1,1450 @@
+/* Google Chrome Native UI - Fully Rounded & Auto-Theme Stylesheet */
+
+:root {
+  /* Chrome Light Theme Tokens */
+  --bg-color: #ffffff;
+  --surface: #ffffff;
+  --surface-hover: #f1f3f4;
+  --chrome-gray: #f1f3f4;
+  --chrome-gray-hover: #e8eaed;
+  --border-color: #dadce0;
+  
+  --text-primary: #202124;
+  --text-secondary: #5f6368;
+  --text-disabled: #9aa0a6;
+  
+  --chrome-blue: #1a73e8;
+  --chrome-blue-hover: #1557b0;
+  --chrome-blue-container: rgba(26, 115, 232, 0.08);
+  --chrome-blue-active: #185a9d;
+  
+  --focus-ring: 0 0 0 2px rgba(26, 115, 232, 0.4);
+
+  /* Priorities */
+  --priority-high: #d93025;
+  --priority-high-bg: #fce8e6;
+  --priority-medium: #e07a5f;
+  --priority-medium-bg: #fff0eb;
+  --priority-low: #188038;
+  --priority-low-bg: #e6f4ea;
+  
+  /* Symmetrical Rounded settings */
+  --radius-xs: 4px;
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --radius-pill: 100px;
+  
+  --font-stack: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Auto Dark Theme Support (prefers-color-scheme media query) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #202124;
+    --surface: #202124;
+    --surface-hover: #292a2d;
+    --chrome-gray: #292a2d;
+    --chrome-gray-hover: #35363a;
+    --border-color: #3c4043;
+    
+    --text-primary: #e8eaed;
+    --text-secondary: #9aa0a6;
+    --text-disabled: #5f6368;
+    
+    --chrome-blue: #8ab4f8;
+    --chrome-blue-hover: #93bafd;
+    --chrome-blue-container: rgba(138, 180, 248, 0.08);
+    --chrome-blue-active: #b3d1ff;
+    
+    --focus-ring: 0 0 0 2px rgba(138, 180, 248, 0.4);
+
+    --priority-high: #f28b82;
+    --priority-high-bg: #3c2423;
+    --priority-medium: #ffb74d;
+    --priority-medium-bg: #3c2f1e;
+    --priority-low: #81c995;
+    --priority-low-bg: #1d3326;
+  }
+}
+
+/* Base resets & Scaled typography */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-stack);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  transition: var(--transition-fast);
+  width: 100vw;
+  height: 100vh;
+  font-size: 14px;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Visibility classes */
+.hidden {
+  display: none !important;
+}
+
+/* Scrollbar formatting */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-disabled);
+}
+
+/* Icon Buttons */
+.chrome-icon-button {
+  background: transparent;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  cursor: pointer;
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.chrome-icon-button:hover {
+  background-color: var(--chrome-gray-hover);
+  color: var(--text-primary);
+}
+
+.chrome-icon-button:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.chrome-icon-button span {
+  font-size: 18px !important;
+}
+
+/* Form Action Buttons (Pill rounded) */
+.chrome-button-primary {
+  background-color: var(--chrome-blue);
+  color: #ffffff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-stack);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.chrome-button-primary:hover {
+  background-color: var(--chrome-blue-hover);
+}
+
+@media (prefers-color-scheme: dark) {
+  .chrome-button-primary {
+    color: #202124;
+  }
+}
+
+.chrome-button-secondary {
+  background-color: transparent;
+  color: var(--chrome-blue);
+  border: 1px solid var(--border-color);
+  padding: 7px 20px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-stack);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chrome-button-secondary:hover {
+  background-color: var(--chrome-blue-container);
+  border-color: var(--chrome-blue);
+}
+
+.chrome-button-text {
+  background: transparent;
+  border: none;
+  color: var(--chrome-blue);
+  padding: 6px 12px;
+  font-family: var(--font-stack);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: var(--radius-pill);
+}
+
+.chip {
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  border: 1px solid var(--border-color);
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chip:hover {
+  background-color: var(--chrome-gray-hover);
+  color: var(--text-primary);
+}
+
+.chip.active {
+  background-color: var(--chrome-blue-container);
+  color: var(--chrome-blue);
+  border-color: var(--chrome-blue);
+}
+
+/* Profile button in header */
+.profile-btn {
+  color: var(--chrome-blue) !important;
+}
+
+/* Search Box & Top Action Row */
+.filter-section {
+  padding: 16px 16px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.top-row-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Search Omnibox (Pill rounded) */
+.search-box {
+  display: flex;
+  align-items: center;
+  background-color: var(--chrome-gray);
+  border-radius: var(--radius-pill);
+  padding: 3px 12px;
+  gap: 6px;
+  transition: var(--transition-fast);
+  border: 1px solid transparent;
+  flex: 1;
+}
+
+.search-box:focus-within {
+  background-color: var(--surface);
+  border-color: var(--chrome-blue);
+  box-shadow: var(--focus-ring);
+}
+
+.search-icon {
+  color: var(--text-secondary);
+  font-size: 16px !important;
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  padding: 4px 0;
+  width: 100%;
+  color: var(--text-primary);
+  font-family: var(--font-stack);
+  font-size: 13px;
+}
+
+/* Compact Add Button (Pill rounded) */
+.chrome-button-primary-compact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background-color: var(--chrome-blue);
+  color: #ffffff;
+  border: none;
+  padding: 5px 16px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-stack);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  height: 30px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+  outline: none;
+}
+
+.chrome-button-primary-compact:hover {
+  background-color: var(--chrome-blue-hover);
+}
+
+.chrome-button-primary-compact:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+.chrome-button-primary-compact span {
+  font-size: 18px !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .chrome-button-primary-compact {
+    color: #202124;
+  }
+}
+
+/* Category navigation chips scroll container */
+.category-scroll-container {
+  overflow-x: auto;
+  margin: 0 -16px;
+  padding: 2px 16px;
+  scrollbar-width: none;
+}
+
+.category-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.category-chips {
+  display: flex;
+  gap: 8px;
+  width: max-content;
+}
+
+/* Fullscreen Slide-Up Panels */
+.creator-section, .settings-section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+  z-index: 1000;
+  overflow-y: auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.settings-section {
+  z-index: 950;
+}
+
+.creator-section.active, .settings-section.active {
+  transform: translateY(0);
+}
+
+/* Sticky Header inside Panels */
+.fullscreen-creator-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  background-color: var(--bg-color);
+  z-index: 100;
+}
+
+.fullscreen-creator-header .header-btn {
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  height: 30px;
+}
+
+.fullscreen-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: center;
+  flex: 1;
+}
+
+.creator-expanded {
+  padding: 16px 16px 48px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Flat Settings Panel list groups */
+.settings-content {
+  padding: 0 16px 48px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-group {
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settings-group:last-of-type {
+  padding-bottom: 0;
+}
+
+.settings-group-title {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--chrome-blue);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+
+.settings-category-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.settings-category-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background-color: var(--chrome-gray);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  animation: fadeInRow 0.15s ease-out;
+}
+
+.settings-category-item .chrome-icon-button {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  border-radius: 50%;
+  padding: 0;
+}
+
+.settings-category-item .chrome-icon-button span {
+  font-size: 13px !important;
+}
+
+.settings-category-name {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.settings-actions-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.danger-action {
+  color: var(--priority-high) !important;
+  border-color: var(--priority-high) !important;
+}
+
+.danger-action:hover {
+  background-color: var(--priority-high-bg) !important;
+}
+
+/* Text fields */
+.form-field-text input,
+.form-field-text textarea {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-s);
+  padding: 8px 12px;
+  outline: none;
+  font-family: var(--font-stack);
+  font-size: 13px;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  transition: var(--transition-fast);
+}
+
+.form-field-text input:focus,
+.form-field-text textarea:focus {
+  border-color: var(--chrome-blue);
+  box-shadow: var(--focus-ring);
+}
+
+.form-field-text textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+/* Settings Row grids */
+.form-row-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.form-group-dropdown {
+  flex: 1 1 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group-dropdown label,
+.form-group-datetime label,
+.form-group-item > label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.form-group-dropdown select {
+  padding: 7px 10px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--border-color);
+  outline: none;
+  font-family: var(--font-stack);
+  font-size: 13px;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  width: 100%;
+  height: 32px;
+}
+
+.form-group-dropdown select:focus {
+  border-color: var(--chrome-blue);
+}
+
+/* Custom Category elements */
+.inline-custom-cat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.inline-custom-cat input {
+  flex: 1;
+  padding: 7px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-s);
+  outline: none;
+  font-family: var(--font-stack);
+  font-size: 13px;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  height: 32px;
+  transition: var(--transition-fast);
+}
+
+.inline-custom-cat input:focus {
+  border-color: var(--chrome-blue);
+}
+
+.inline-custom-cat .chrome-button-secondary {
+  height: 32px;
+  padding: 0 16px;
+  border-radius: var(--radius-s);
+  flex-shrink: 0;
+  font-size: 13px;
+  border-color: var(--border-color);
+}
+
+/* Date picker controls */
+.form-group-datetime {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.datetime-fields-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.datetime-fields-row input {
+  padding: 7px 10px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--border-color);
+  outline: none;
+  font-family: var(--font-stack);
+  font-size: 13px;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.datetime-fields-row input:focus {
+  border-color: var(--chrome-blue);
+}
+
+/* Advanced Options section toggler */
+.advanced-options-group {
+  border-top: 1px dashed var(--border-color);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.advanced-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  color: var(--chrome-blue);
+  font-family: var(--font-stack);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px 0;
+  outline: none;
+  width: fit-content;
+}
+
+.toggle-chevron {
+  transition: transform 0.2s ease;
+  font-size: 18px !important;
+}
+
+.advanced-toggle-btn.expanded .toggle-chevron {
+  transform: rotate(180deg);
+}
+
+.advanced-fields-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 4px 0 16px 0;
+}
+
+/* Color dot picker */
+.color-picker-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+  align-items: center;
+}
+
+.color-dot-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  outline: none;
+}
+
+.color-dot-btn:hover {
+  transform: scale(1.15);
+}
+
+.color-dot-btn.active {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 2px var(--bg-color) inset;
+}
+
+/* Image select attachment */
+.file-hidden-input {
+  display: none !important;
+}
+
+.image-attachment-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.image-preview-container {
+  width: 100%;
+  max-width: 100%;
+  border-radius: var(--radius-s);
+  overflow: hidden;
+  margin-top: 8px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--chrome-gray);
+  padding: 6px;
+}
+
+.image-preview-container img {
+  max-width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  border-radius: var(--radius-xs);
+}
+
+/* Subtasks form checklists */
+.subtask-creation-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.subtask-creation-row input {
+  flex: 1;
+  padding: 6px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-s);
+  outline: none;
+  font-family: var(--font-stack);
+  font-size: 12px;
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
+
+.subtask-creation-row input:focus {
+  border-color: var(--chrome-blue);
+}
+
+.subtask-form-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  max-height: 160px;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.subtask-form-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--chrome-gray);
+  border: 1px solid var(--border-color);
+  padding: 6px 10px;
+  border-radius: var(--radius-s);
+  font-size: 12px;
+  animation: fadeInRow 0.15s ease-out;
+}
+
+.subtask-form-item-content {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.subtask-form-item .subtask-text {
+  word-break: break-all;
+  color: var(--text-primary);
+}
+
+.subtask-form-item .subtask-text.completed {
+  text-decoration: line-through;
+  color: var(--text-disabled);
+}
+
+.subtask-form-item .chrome-icon-button {
+  width: 20px;
+  height: 20px;
+}
+
+.subtask-form-item .chrome-icon-button span {
+  font-size: 14px !important;
+}
+
+/* Form footer spacing */
+.form-group-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-submit-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 12px;
+  align-items: center;
+}
+
+.form-submit-row #exportIcsFormBtn {
+  margin-right: auto;
+}
+
+/* Tasks lists container card gaps */
+.todo-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 16px 48px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+/* Rounded Individual Task Card items */
+.task-item {
+  display: flex;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-m);
+  gap: 12px;
+  align-items: center;
+  transition: var(--transition-fast);
+  background-color: var(--surface);
+  animation: fadeInRow 0.2s ease-out;
+  overflow: hidden;
+}
+
+.task-item:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--chrome-blue) !important;
+}
+
+/* Task Card Theme Colors (Soft pastel background tints) */
+.task-item.color-blue { background-color: #e8f0fe; border-color: #b3d1ff; }
+.task-item.color-green { background-color: #e6f4ea; border-color: #a8dab5; }
+.task-item.color-yellow { background-color: #fef7e0; border-color: #fce293; }
+.task-item.color-red { background-color: #fce8e6; border-color: #f8b4ae; }
+.task-item.color-purple { background-color: #f3e8fd; border-color: #d7bdf2; }
+
+@media (prefers-color-scheme: dark) {
+  .task-item.color-blue { background-color: #1c2d42; border-color: #384d65; }
+  .task-item.color-green { background-color: #1d3326; border-color: #274533; }
+  .task-item.color-yellow { background-color: #3e351c; border-color: #554826; }
+  .task-item.color-red { background-color: #3c2423; border-color: #523130; }
+  .task-item.color-purple { background-color: #322045; border-color: #462c60; }
+}
+
+/* Checkbox circular */
+.checkbox-container {
+  display: flex;
+  align-items: center;
+}
+
+.checkbox-container input {
+  display: none;
+}
+
+.custom-checkbox {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--text-disabled);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  color: #ffffff;
+}
+
+.checkbox-container input:checked + .custom-checkbox {
+  background-color: var(--chrome-blue);
+  border-color: var(--chrome-blue);
+}
+
+.custom-checkbox span {
+  font-size: 13px !important;
+  font-weight: bold;
+  transform: scale(0);
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.checkbox-container input:checked + .custom-checkbox span {
+  transform: scale(1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .custom-checkbox span {
+    color: #202124;
+  }
+}
+
+/* Simplified Task details */
+.task-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.task-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Keep completed task text color clean even when tinted */
+.task-item.completed.color-blue,
+.task-item.completed.color-green,
+.task-item.completed.color-yellow,
+.task-item.completed.color-red,
+.task-item.completed.color-purple {
+  background-color: var(--surface);
+  border-color: var(--border-color);
+}
+
+/* Wrap badges in single clean scrolling line */
+.task-meta {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  width: 100%;
+}
+
+.task-meta::-webkit-scrollbar {
+  display: none;
+}
+
+/* Compact badges in list view */
+.badge {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.badge span {
+  font-size: 12px !important;
+}
+
+.badge-category {
+  background-color: var(--chrome-gray);
+  color: var(--text-secondary);
+}
+
+.badge-priority-high {
+  background-color: var(--priority-high-bg);
+  color: var(--priority-high);
+}
+
+.badge-priority-medium {
+  background-color: var(--priority-medium-bg);
+  color: var(--priority-medium);
+}
+
+.badge-priority-low {
+  background-color: var(--priority-low-bg);
+  color: var(--priority-low);
+}
+
+/* Fallback style for custom priorities */
+.badge[class^="badge-priority-"]:not(.badge-priority-high):not(.badge-priority-medium):not(.badge-priority-low) {
+  background-color: var(--chrome-gray);
+  color: var(--text-secondary);
+}
+
+.badge-date {
+  background-color: var(--chrome-gray);
+  color: var(--text-secondary);
+}
+
+.badge-date.overdue {
+  background-color: var(--priority-high-bg);
+  color: var(--priority-high);
+}
+
+.badge-repeat {
+  background-color: var(--chrome-blue-container);
+  color: var(--chrome-blue);
+}
+
+/* Single-letter priority dot badge */
+.badge-priority-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+  cursor: default;
+}
+
+.badge-priority-dot-high {
+  background-color: var(--priority-high-bg);
+  color: var(--priority-high);
+}
+
+.badge-priority-dot-medium {
+  background-color: var(--priority-medium-bg);
+  color: var(--priority-medium);
+}
+
+.badge-priority-dot-low {
+  background-color: var(--priority-low-bg);
+  color: var(--priority-low);
+}
+
+/* Custom priority fallback dot */
+.badge-priority-dot:not(.badge-priority-dot-high):not(.badge-priority-dot-medium):not(.badge-priority-dot-low) {
+  background-color: var(--chrome-gray);
+  color: var(--text-secondary);
+}
+
+/* Metadata indicator badges on card */
+.task-badge-icon {
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px !important;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.task-card-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  text-decoration: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.task-card-link:hover {
+  background-color: var(--chrome-gray-hover);
+  color: var(--text-primary);
+}
+
+.task-card-link span {
+  font-size: 15px !important;
+}
+
+.task-item.completed {
+  opacity: 0.55;
+  border-color: var(--border-color) !important;
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: var(--text-disabled);
+}
+
+/* Hover Actions opacity triggers */
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  flex-shrink: 0;
+}
+
+.task-item:hover .task-actions {
+  opacity: 1;
+}
+
+.task-actions .chrome-icon-button {
+  width: 28px;
+  height: 28px;
+}
+
+.task-actions .chrome-icon-button span {
+  font-size: 18px !important;
+}
+
+/* Collapsible completed panel header (Rounded) */
+.completed-header-row {
+  background-color: var(--chrome-gray);
+  padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-s);
+  margin-bottom: 8px;
+}
+
+.completed-collapse-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  font-family: var(--font-stack);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  outline: none;
+  width: 100%;
+  text-align: left;
+}
+
+.collapse-icon {
+  font-size: 16px !important;
+  transition: transform 0.2s ease;
+}
+
+.completed-collapse-btn.collapsed .collapse-icon {
+  transform: rotate(-90deg);
+}
+
+.collapsible-content {
+  overflow: visible;
+  transition: max-height 0.3s ease;
+}
+
+.completed-collapse-btn.collapsed + .collapsible-content {
+  max-height: 0;
+  overflow: hidden;
+}
+
+/* Empty State layout */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 16px;
+  text-align: center;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.empty-icon {
+  font-size: 56px !important;
+  color: var(--border-color);
+  margin-bottom: 12px;
+}
+
+.empty-title {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.empty-desc {
+  font-size: 13px;
+}
+
+/* Premium Sync Card styling at the top of Settings */
+.sync-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, rgba(26, 115, 232, 0.06) 0%, rgba(155, 89, 182, 0.06) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-m);
+  margin-bottom: 16px;
+  transition: all 0.25s ease;
+}
+
+.sync-card:hover {
+  border-color: rgba(26, 115, 232, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.sync-card-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sync-card-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+.sync-card-icon-container span {
+  font-size: 22px !important;
+}
+
+.sync-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sync-status-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sync-user-email {
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+/* Premium Google Sign in Button */
+.sync-btn-auth {
+  font-weight: 500 !important;
+  height: 32px !important;
+  padding: 0 16px !important;
+  font-size: 12px !important;
+  border-radius: var(--radius-pill) !important;
+  box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* In-App Sync Prompt Banner */
+.sync-prompt-banner {
+  background-color: var(--chrome-gray);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-m);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  animation: slideDown 0.25s ease-out;
+}
+
+.sync-prompt-banner span {
+  color: var(--chrome-blue);
+  font-size: 24px !important;
+}
+
+.sync-prompt-text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.sync-prompt-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.sync-prompt-desc {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.sync-prompt-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn-xs {
+  height: 24px !important;
+  font-size: 11px !important;
+  padding: 0 10px !important;
+  border-radius: var(--radius-s) !important;
+}
+
+/* Fullscreen Welcome Overlay */
+.welcome-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-overlay-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.welcome-icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(26, 115, 232, 0.1) 0%, rgba(155, 89, 182, 0.1) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-icon-box span {
+  font-size: 32px !important;
+  color: var(--chrome-blue);
+}
+
+.welcome-overlay-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.welcome-overlay-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Spinning/rotating loader keyframes */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.rotating {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ===== VOICE INPUT ===== */
+.voice-input-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: color 0.2s, background 0.2s;
+  flex-shrink: 0;
+}
+.voice-input-btn:hover { background: var(--chrome-gray); color: var(--text-primary); }
+.voice-input-btn.listening {
+  color: #e53935;
+  animation: micPulse 1s ease-in-out infinite;
+}
+@keyframes micPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.7; }
+}
+.title-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.title-input-row input {
+  flex: 1;
+}
+
+/* ===== DRAG TO REORDER ===== */
+
+.task-item.dragging {
+  opacity: 0.4;
+  border-style: dashed;
+}
+.task-item.drag-over-top {
+  border-top: 2px solid var(--chrome-blue);
+}
+.task-item.drag-over-bottom {
+  border-bottom: 2px solid var(--chrome-blue);
+}
+
+
+
+/* ===== GOOGLE CALENDAR BUTTON (in detail footer) ===== */
+.detail-footer-row {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%;
+  background-color: var(--bg-color);
+  border-top: 1px solid var(--border-color);
+  padding: 10px 16px;
+  box-sizing: border-box;
+  margin: 0;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+.gcal-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--border-color);
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.gcal-btn:hover { border-color: #4285f4; color: #4285f4; background: rgba(66,133,244,0.06); }
+.gcal-btn span { font-size: 15px !important; }
+.detail-delete-btn-wrapper {
+  flex: 1;
+}
+

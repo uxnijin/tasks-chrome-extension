@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Tasks",
+  "version": "1.0.0",
+  "description": "A beautiful, full-featured todo list extension with categories, priority tags, subtask checklists, calendar export, and Google Cloud sync.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "alarms",
+    "notifications",
+    "identity"
+  ],
+  "host_permissions": [
+    "https://*.googleapis.com/*",
+    "https://*.firebaseapp.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open Tasks",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
